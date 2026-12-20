@@ -58,7 +58,7 @@ h1 span{color:var(--a);transition:color .4s}
 .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font:400 12px "JetBrains Mono",monospace;color:var(--mut)}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .bar span{margin-left:8px}
-pre{font:400 13.5px/1.75 "JetBrains Mono",monospace;padding:18px;overflow-x:auto;color:var(--ink);min-height:250px}
+pre{font:400 13px/1.75 "JetBrains Mono",monospace;padding:18px;overflow-x:auto;color:var(--ink);min-height:250px}
 .k{color:var(--b)}.s{color:var(--a)}.c{color:var(--mut)}
 .hero>*{min-width:0}.panels{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.player{--a:var(--game);--b:#FF4FA3}@media(prefers-color-scheme:light){.player{--b:#3B7A00}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:8px}
@@ -196,28 +196,29 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
       <div class="panels" aria-hidden="true">
         <div class="win">
           <div class="bar"><i></i><i></i><i></i><span>Hamdoon.cs</span></div>
-<pre><span class="k">class</span> Hamdoon : Engineer {
-  Experience = <span class="s">"<span data-yrs="n">6</span> years"</span>;
-  Language   = <span class="s">"C#"</span>;
-  Realtime   = [<span class="s">"Photon"</span>, <span class="s">"Mirror"</span>];
-  Backend    = <span class="s">"Firebase"</span>;
-  Workflow   = [<span class="s">"Git"</span>, <span class="s">"AI agents"</span>];
-  Leads      = <span class="s">"dev team @ ZJ Studios"</span>;
+<pre><span class="k">class</span> Hamdoon {
+  <span class="k">string</span> Role       =&gt; <span class="s">"Software Engineer"</span>;
+  <span class="k">string</span> Experience =&gt; <span class="s">"<span data-yrs="n">6</span> years"</span>;
+  <span class="k">string</span> Language   =&gt; <span class="s">"C#"</span>;
+  <span class="k">string</span> Realtime   =&gt; <span class="s">"Photon, Mirror"</span>;
+  <span class="k">string</span> Backend    =&gt; <span class="s">"Firebase"</span>;
+  <span class="k">string</span> Workflow   =&gt; <span class="s">"Git, AI agents"</span>;
+  <span class="k">string</span> Leads      =&gt; <span class="s">"dev team @ ZJ Studios"</span>;
   <span class="c">// adaptable to any stack</span>
 }</pre>
         </div>
         <div class="win player">
           <div class="bar"><i></i><i></i><i></i><span>Player.cs</span></div>
-<pre><span class="k">var</span> hamdoon = <span class="k">new</span> Player {
-  Class     = <span class="s">"Gameplay Engineer"</span>;
-  Engines   = [<span class="s">"Unity"</span>, <span class="s">"Roblox"</span>];
-  Skills    = [<span class="s">"Vehicle physics"</span>,
-               <span class="s">"Multiplayer"</span>];
-  Downloads = <span class="s">"18M+"</span>;
-  Shipped   = <span class="s">"20+ client games"</span>;
-  Status    = <span class="s">"open to quests"</span>;
+<pre><span class="k">class</span> Player {
+  <span class="k">string</span> Role       =&gt; <span class="s">"Gameplay Engineer"</span>;
+  <span class="k">string</span> Engines    =&gt; <span class="s">"Unity, Roblox"</span>;
+  <span class="k">string</span> Physics    =&gt; <span class="s">"Vehicle handling"</span>;
+  <span class="k">string</span> Networking =&gt; <span class="s">"Multiplayer"</span>;
+  <span class="k">string</span> Downloads  =&gt; <span class="s">"18M+"</span>;
+  <span class="k">string</span> Shipped    =&gt; <span class="s">"20+ client games"</span>;
+  <span class="k">string</span> Status     =&gt; <span class="s">"open to quests"</span>;
   <span class="c">// next: iOS + new engines</span>
-};</pre>
+}</pre>
         </div>
       </div>
     </div>
