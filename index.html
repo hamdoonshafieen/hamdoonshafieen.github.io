@@ -21,9 +21,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
-nav .logo{font:500 18px "JetBrains Mono",monospace;text-decoration:none}
-nav .logo b{color:var(--a)}
+nav{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
 .links{display:flex;gap:20px;font-size:15px}
 .links a{text-decoration:none;color:var(--mut)}
 .links a:hover{color:var(--a)}
@@ -123,8 +121,54 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
   50%{transform:translate(var(--drift),calc(-50vh - 32px)) rotate(var(--turn))}
   100%{opacity:0;transform:translateY(calc(-100vh - 64px)) rotate(calc(2 * var(--turn)))}
 }
-@media(max-width:700px){.float-field svg:nth-child(n+16){display:none}}
+/* Fade the shapes out before they reach the 1080px content column. */
+.float-field{
+  --edge:max(0px,calc(50% - 540px));
+  --sides:linear-gradient(to right,#000 max(0px,calc(var(--edge) - 48px)),transparent var(--edge),transparent calc(100% - var(--edge)),#000 min(100%,calc(100% - var(--edge) + 48px)));
+  -webkit-mask-image:var(--sides);
+  mask-image:var(--sides);
+}
+@media(max-width:1080px){.float-field{display:none}}
 @media(prefers-reduced-motion:reduce){.float-field{display:none}}
+
+.links{flex-wrap:wrap;row-gap:8px}
+.projects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.project{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.project:nth-child(-n+2){grid-column:span 3}
+.project:hover{border-color:var(--eng)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .project{transition:transform 220ms ease-out,border-color 220ms ease-out}
+  .project:hover{transform:scale(1.025);z-index:1}
+}
+.shot{position:relative;background:#070a12;padding:0;border:none;cursor:zoom-in;width:100%;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;color:white}
+.shot img{position:absolute;width:100%;height:100%;object-fit:contain}
+.shot span{position:absolute;bottom:10px;right:10px;background:#060919dc;padding:4px 10px;border-radius:6px;font:12px monospace}
+.shot:focus-visible{outline-offset:-3px}
+.info{padding:18px;display:flex;flex-direction:column;flex:1}
+.info small{font:12px monospace;color:var(--game)}
+.info h3{font-size:1.25rem;margin:5px 0}
+.info p{color:var(--mut);font-size:15px;margin-bottom:18px}
+.dest{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto;font-size:14px;color:var(--a)}
+.dest a{text-underline-offset:4px}
+#gallery{margin:auto;width:min(94vw,1000px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px}
+#gallery::backdrop{background:#040711ed}
+#gallery .stage{display:grid;place-items:center;height:65vh;background:#070a12;color:#e8ecf8}
+#gallery img{width:100%;height:65vh;object-fit:contain;background:#070a12}
+#gallery header,#gallery footer{display:flex;align-items:center;justify-content:space-between;margin:0;padding:6px;border:0}
+#gallery button{cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:8px}
+#gallery [hidden]{display:none}
+@media(max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.projects .project:nth-child(n){grid-column:span 1}}
+@media(max-width:620px){.projects{grid-template-columns:minmax(0,1fr)}.links{gap:10px;font-size:13px}}
+
+.dest{align-items:center}
+.watch{cursor:pointer;border:0;background:var(--game);color:var(--on);font-size:14px;font-family:inherit;font-weight:600;padding:10px 14px;border-radius:9px}
+.watch:hover{filter:brightness(1.1)}
+#trailer{margin:auto;width:min(94vw,960px,145vh);padding:15px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+#trailer::backdrop{background:#040711ed}
+#trailer header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#trailer button{background:var(--bg);color:inherit;border:1px solid var(--line);cursor:pointer;border-radius:8px;padding:10px 14px}
+#trailer video,#trailer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin:12px 0;background:#000}
+#trailer a{font-size:14px;color:var(--a)}
 </style>
 </head>
 <body>
@@ -165,8 +209,7 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
 </div>
 <div class="wrap">
   <nav aria-label="Main">
-    <a class="logo" href="#top"><b>&gt;</b> hs<b>_</b></a>
-    <div class="links"><a href="#experience">experience</a><a href="#skills">skills</a><a href="#about">about</a><a href="#contact">contact</a></div>
+    <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 
 
 
@@ -179,16 +222,17 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
         <span class="status"><i></i>Open to new roles</span>
         <h1>Hamdoon <span>Shafieen</span></h1>
         <p class="role"><em class="e">Software Engineer</em> <span aria-hidden="true">|</span> <em class="g">Senior Game Developer</em></p>
-        <p class="lede">Software engineer with <span data-yrs="w">six</span> years of experience building games, simulations and interactive applications. Currently leading a development team, with expertise in C#, multiplayer systems and cross-platform development. Adaptable to new technologies and development environments.</p>
+        <p class="lede">Software engineer and senior game developer with <span data-yrs="w">six</span> years of experience building games, simulations and interactive applications across PC, Android and WebGL. Currently leading a development team and delivering projects for international clients. I’ve contributed to 30+ games and other projects for clients. Five Android games I worked on have over 18 million combined downloads.</p>
+        <p class="lede">I specialize in Unity, C#, multiplayer systems and gameplay programming. I enjoy technical challenges, learning new technologies and adapting to different engines and platforms, including Unreal Engine, Godot and iOS.</p>
         <details class="approach">
           <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
           <div class="ab">
-            <p>My strongest tools are Unity, C# and Roblox. I’m also happy to work with Unreal Engine, Godot or whatever best fits the project.</p>
+            <p>I also work with Roblox. I choose tools based on what the project needs.</p>
             <p>I enjoy figuring out unfamiliar systems, whether that means tuning vehicle physics or building a four-player board game. I’d welcome the challenge of bringing a game to the iOS App Store.</p>
           </div>
         </details>
         <div class="cta">
-          <a class="btn p" href="#experience">See my work</a>
+          <a class="btn p" href="#projects">See my work</a>
           <!-- Keep your resume PDF next to this file with this exact name, or paste your original data:application/pdf;base64,... into href. -->
           <a class="btn" id="dl" href="resume-HamdoonShafieen.pdf" download="resume-HamdoonShafieen.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="label">Download resume (PDF)</span></a>
         </div>
@@ -215,7 +259,7 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
   <span class="k">string</span> Physics    =&gt; <span class="s">"Vehicle handling"</span>;
   <span class="k">string</span> Networking =&gt; <span class="s">"Multiplayer"</span>;
   <span class="k">string</span> Downloads  =&gt; <span class="s">"18M+"</span>;
-  <span class="k">string</span> Shipped    =&gt; <span class="s">"20+ client games"</span>;
+  <span class="k">string</span> ClientWork =&gt; <span class="s">"30+ games and projects"</span>;
   <span class="k">string</span> Status     =&gt; <span class="s">"open to quests"</span>;
   <span class="c">// next: iOS + new engines</span>
 }</pre>
@@ -225,11 +269,32 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
 
     <div class="stats">
       <div class="stat"><b><span data-yrs="n">6</span> yrs</b><span>building interactive software</span><div class="xp"><i data-w="85%"></i></div></div>
-      <div class="stat"><b>18M+</b><span>downloads, five Android games</span><div class="xp"><i data-w="95%"></i></div></div>
-      <div class="stat"><b>20+</b><span>client games, PC · Android · WebGL</span><div class="xp"><i data-w="70%"></i></div></div>
+      <div class="stat"><b>18M+</b><span>downloads across five Android games I worked on</span><div class="xp"><i data-w="95%"></i></div></div>
+      <div class="stat"><b>30+</b><span>client games and projects, PC · Android · WebGL</span><div class="xp"><i data-w="70%"></i></div></div>
     </div>
 
-    <section id="experience">
+    <section id="projects"><h2>Featured projects</h2><div class="projects"><article class="project">
+<button type="button" class="shot" data-pics="https://play-lh.googleusercontent.com/GFFyzmDKqHYGdORTTybrOihX2EsDd0rlwX2kqOZRgcN27db6rmQiFScgekEEQa9jv6miLEP58TdJ_V3hWxvAQEc=w526-h296 https://play-lh.googleusercontent.com/K37N2nae_KoNN3fLPc43cqFX5bwYRgz6wsa9ZScT48uRV5WLJksmEliV3VMpi9B_eY8UeQiwtyaVU2mq-zDp3w=w526-h296 https://play-lh.googleusercontent.com/umYcy-0HhDaO6vW31H8CGKYKAhXwAsrciLkHjun29YVeKJpw7ZVvyD45DNQWKdmoRWaP-yEFTUxnZXf08R5iChE=w526-h296" aria-label="View Quess screenshots"><img loading="lazy" referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/GFFyzmDKqHYGdORTTybrOihX2EsDd0rlwX2kqOZRgcN27db6rmQiFScgekEEQa9jv6miLEP58TdJ_V3hWxvAQEc=w526-h296" alt="Quess gameplay"><span>3 screenshots ⤢</span></button>
+<div class="info"><small>PC · Android</small><h3>Quess</h3><p>Multiplayer chess, checkers and backgammon</p><div class="dest"><button type="button" class="watch" data-video="steam">▶ Watch trailer</button><a href="https://store.steampowered.com/app/3962760/Quess/" target="_blank" rel="noopener">Steam ↗</a><a href="https://play.google.com/store/apps/details?id=com.quess.gaming&amp;hl=en_US" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+</article><article class="project">
+<button type="button" class="shot" data-pics="https://play-lh.googleusercontent.com/onopAB9n-PQZd-sDx_CugqGwVqsLj_o_u41XfJj248OvWtluNe38PVW1jpw7rsBfH7aPIe2MqpSGpkcJfIjgLg=w526-h296 https://play-lh.googleusercontent.com/m13LVsCluTavSlDiCGVhxQSIgUl1RITNlbpxQSDZcoIh4TtquJVGPZnaz6ygTZDKL1sxa1srBS7o0vqiHTkT6A=w526-h296 https://play-lh.googleusercontent.com/cwyrsxHIAzU-bpdC9tUnCGH4Nz3GKKBV32eM3GwHsknuUJ6DRzq5g_tfOmauOZ48WH3Yeaneff9Onu5E3h1m=w526-h296" aria-label="View GT Bike Stunt screenshots"><img loading="lazy" referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/onopAB9n-PQZd-sDx_CugqGwVqsLj_o_u41XfJj248OvWtluNe38PVW1jpw7rsBfH7aPIe2MqpSGpkcJfIjgLg=w526-h296" alt="GT Bike Stunt gameplay"><span>3 screenshots ⤢</span></button>
+<div class="info"><small>Android</small><h3>GT Bike Stunt</h3><p>Vehicle controllers and bike physics</p><div class="dest"><button type="button" class="watch" data-video="uMTLlaZCqPQ">▶ Watch trailer</button><a href="https://play.google.com/store/apps/details?id=com.kn.bikestunt3.racing.driving.games&amp;hl=en" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+</article><article class="project">
+<button type="button" class="shot" data-pics="https://play-lh.googleusercontent.com/ZAQTIGKKz9mnjuwJoOr4Vn3sgG1EdnhksvGRbdZjKa40I8I5H50X9B_Imre5UKlyFLjzuddNoMmu2fTNT722tns=w526-h296 https://play-lh.googleusercontent.com/ZeHHFJT5PrnvdnSSnWkG7-jP01jRP5MwUq7ISEvq05GRSRrfwY_5inUdOyPm1slmFm6-GrVQqhj5h7w97EBasMQ=w526-h296 https://play-lh.googleusercontent.com/VZpRpkdHpzP2c9sOPFuqRUGYWpvj_XII1xpGaTPq-gJioVfBXuI4rlJNAxlE-LtNvikqz0sW1Ntn1zILRAwo3jM=w526-h296" aria-label="View Car Stunt Games 3D screenshots"><img loading="lazy" referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/ZAQTIGKKz9mnjuwJoOr4Vn3sgG1EdnhksvGRbdZjKa40I8I5H50X9B_Imre5UKlyFLjzuddNoMmu2fTNT722tns=w526-h296" alt="Car Stunt Games 3D gameplay"><span>3 screenshots ⤢</span></button>
+<div class="info"><small>Android</small><h3>Car Stunt Games 3D</h3><p>Gameplay programming</p><div class="dest"><button type="button" class="watch" data-video="z__22YydCH4">▶ Watch trailer</button><a href="https://play.google.com/store/apps/details?id=com.frolics.car.stunt.race.master3d" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+</article><article class="project">
+<button type="button" class="shot" data-pics="https://play-lh.googleusercontent.com/mwHdia01JuV7YZ_ZtjND5BXNYpRm2jGE4mjo5A9etxhBxgjk6s1_huKyFazy8kr3k-nm8MUUDmvG0ShKj_4zwg=w526-h296 https://play-lh.googleusercontent.com/4g9-IRxRT_sSvswUjLgMKI9sBTFT6CGalAGoTlzuAwyAFdC_l6b-0vRJbcNmIWBeAc7YS9oWzrvajJJlzU0O=w526-h296 https://play-lh.googleusercontent.com/XZrcnF6jaCek8zt1RRd44VlBD5ahVPt4U8OQe45mxq291k6Pc22ysx6YIwvDu-z3DVSspOU-vqOR9KnsV1XfZQ=w526-h296" aria-label="View Surgery Simulator screenshots"><img loading="lazy" referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/mwHdia01JuV7YZ_ZtjND5BXNYpRm2jGE4mjo5A9etxhBxgjk6s1_huKyFazy8kr3k-nm8MUUDmvG0ShKj_4zwg=w526-h296" alt="Surgery Simulator gameplay"><span>3 screenshots ⤢</span></button>
+<div class="info"><small>Android</small><h3>Surgery Simulator</h3><p>Interactive gameplay</p><div class="dest"><button type="button" class="watch" data-video="amLZy3gagUI">▶ Watch trailer</button><a href="https://play.google.com/store/apps/details?id=com.sg.hospital.simulator.game" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+</article><article class="project">
+<button type="button" class="shot" data-pics="https://play-lh.googleusercontent.com/hliME0Dp5aKlG13vnWzpX9euMz0gbPxBJUn-qsR-bnVy3j6vdCHYvpwWf4DNLJrP4UHBFClvQL4jbUrY2sbwZA=w526-h296 https://play-lh.googleusercontent.com/A-XfNERrDSUFwnKVuzDtB6XVQXWJAVWAhNfXuyO4qNUd2TKk-nBTHZQEx3ruXAAFNOKuV4K_jYGHi8vFxlEwlQ=w526-h296" aria-label="View Target Shooting Master screenshots"><img loading="lazy" referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/hliME0Dp5aKlG13vnWzpX9euMz0gbPxBJUn-qsR-bnVy3j6vdCHYvpwWf4DNLJrP4UHBFClvQL4jbUrY2sbwZA=w526-h296" alt="Target Shooting Master gameplay"><span>2 screenshots ⤢</span></button>
+<div class="info"><small>Android</small><h3>Target Shooting Master</h3><p>Shooting mechanics</p><div class="dest"><a href="https://play.google.com/store/apps/details?id=com.nexthope.target.gun.shooter&amp;hl=en_US" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+</article></div></section>
+<dialog id="gallery" aria-labelledby="gameTitle">
+<header><strong id="gameTitle"></strong><button type="button" autofocus>Close ×</button></header>
+<div class="stage" role="status"></div>
+<footer><button type="button">← Prev</button><span aria-live="polite"></span><button type="button">Next →</button></footer>
+</dialog>
+<section id="experience">
       <h2>git log --career</h2>
       <ol class="log">
         <li><div class="hash"><b>HEAD</b> · June 2025 – Present</div><h3>ZJ Studios <small>Remote</small></h3>
@@ -237,7 +302,7 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
         <li><div class="hash"><b>a41f</b> · Jan 2025 – May 2025</div><h3>IBM Games <small>Islamabad</small></h3>
           <p>I worked on the vehicle controller and physics for an off-road driving game.</p></li>
         <li><div class="hash"><b>7c9e</b> · Aug 2023 – Dec 2024</div><h3>PixelSpark Studios <small>Lahore</small></h3>
-          <p>I developed multiplayer chess, checkers and backgammon for Quess. I also contributed to 20+ other games for clients across PC, Android and WebGL, including a 3D drifting game, and worked on an AR furniture placement app.</p>
+          <p>I developed multiplayer chess, checkers and backgammon for Quess. I also contributed to other games for clients across PC, Android and WebGL, including a 3D drifting game, and worked on an AR furniture placement app.</p>
           <div class="stores"><a href="https://store.steampowered.com/app/3962760/Quess/" target="_blank" rel="noopener">Quess on Steam ↗</a><a href="https://play.google.com/store/apps/details?id=com.quess.gaming&amp;hl=en_US" target="_blank" rel="noopener">Quess on Google Play ↗</a></div></li>
         <li><div class="hash"><b>3d20</b> · Aug 2022 – Aug 2023</div><h3>Freelance</h3>
           <p>I worked on a 3D helicopter simulator and an endless quad bike racing game.</p></li>
@@ -260,7 +325,7 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
         <div class="sk eng"><span class="t"><i class="te">Software Engineer</i></span><h3>Team leadership</h3><p>Hiring, task planning and client communication</p></div>
         <div class="sk game"><span class="t"><i class="tg">Game Dev</i></span><h3>Gameplay</h3><p>Player controls, vehicle physics, single-player and multiplayer systems</p></div>
         <div class="sk game"><span class="t"><i class="tg">Game Dev</i></span><h3>Design and visuals</h3><p>Level design, UI animations, VFX particle systems, Unity animations, 3D modeling</p></div>
-        <div class="sk game"><span class="t"><i class="tg">Game Dev</i></span><h3>Monetization</h3><p>AdMob, Unity Ads, Meta and Liftoff</p></div>
+        <div class="sk game"><span class="t"><i class="tg">Game Dev</i></span><h3>Monetization</h3><p>IAP, AdMob, Unity Ads, Meta and Liftoff</p></div>
       </div>
     </section>
 
@@ -321,6 +386,121 @@ document.querySelectorAll('.log li,.stat').forEach(function(el){io.observe(el)})
 })();
 // Resume button feedback
 (function(){var a=document.getElementById('dl'),l=a.querySelector('.label'),t;a.addEventListener('click',function(){l.textContent='Downloading…';clearTimeout(t);t=setTimeout(function(){l.textContent='Download resume (PDF)'},2200)})})();
+</script>
+<script>
+(function(){
+ const box=document.querySelector('#gallery'),stage=box.querySelector('.stage'),
+ title=box.querySelector('strong'),count=box.querySelector('span'),
+ [close,prev,next]=box.querySelectorAll('button');
+ let pics=[],index=0,request=0;
+ function show(n){
+   const current=++request;
+   index=(n+pics.length)%pics.length;
+   stage.textContent='Loading...';
+   count.textContent=(index+1)+' / '+pics.length;
+   prev.hidden=next.hidden=pics.length===1;
+   const original=pics[index],photo=new Image();
+   photo.referrerPolicy='no-referrer';
+   photo.alt=title.textContent+' screenshot '+(index+1);
+   photo.onload=()=>{
+     if(current===request)stage.replaceChildren(photo);
+   };
+   photo.onerror=()=>{
+     if(current!==request)return;
+     if(photo.src!==original)photo.src=original;
+     else stage.textContent='Image unavailable. See store link.';
+   };
+   photo.src=original.replace('=w526-h296','=w1600-h1000');
+ }
+ box.addEventListener('close',()=>{
+   if(!box.open){request++;stage.replaceChildren()}
+ });
+ document.querySelectorAll('.shot').forEach(btn=>{
+   const cover=btn.querySelector('img');
+   function fallback(){
+     if(btn.dataset.pics.startsWith('https://play-lh.googleusercontent.com/hliME0Dp5aKlG13vnWzpX9euMz0gbPxBJUn-qsR-bnVy3j6vdCHYvpwWf4DNLJrP4UHBFClvQL4jbUrY2sbwZA') && !cover.dataset.retried){
+       cover.dataset.retried='1';cover.src=btn.dataset.pics.split(' ')[1];return;
+     }
+     cover.hidden=true;btn.querySelector('span').textContent='View gallery ↗'}
+   cover.onerror=fallback;
+   if(cover.complete&&!cover.naturalWidth)fallback();
+   btn.onclick=()=>{
+     pics=btn.dataset.pics.split(' ');
+     title.textContent=btn.closest('article').querySelector('h3').textContent;
+     show(0);box.showModal();
+   };
+ });
+ close.onclick=()=>box.close();
+ prev.onclick=()=>show(index-1);
+ next.onclick=()=>show(index+1);
+ box.onkeydown=e=>{if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click()};
+})();
+</script>
+<dialog id="trailer" aria-labelledby="trailerTitle">
+<header><strong id="trailerTitle"></strong><button type="button" autofocus>Close ×</button></header>
+<div class="screen"></div>
+<a target="_blank" rel="noopener">Watch on YouTube ↗</a>
+</dialog>
+<script>
+(()=>{
+ const box=document.getElementById('trailer'), screen=box.querySelector('.screen');
+ box.querySelector('button').onclick=()=>box.close();
+ let player;
+ box.addEventListener('close',()=>{
+   if(player){player.destroy();player=null}
+   const video=screen.querySelector('video');
+   if(video){video.pause();video.removeAttribute('src');video.load()}
+   screen.replaceChildren();
+ });
+ function steam(){
+   const src='https://video.fastly.steamstatic.com/store_trailers/3962760/518882394/5dd73e4f73ffb0f3c37c6c1b8b97e345812e0e34/1755863165/hls_264_master.m3u8';
+   const video=document.createElement('video'), status=document.createElement('p');
+   box.querySelector('strong').textContent='Quess gameplay trailer';
+   const link=box.querySelector('a');
+   link.href='https://store.steampowered.com/app/3962760/Quess/';
+   link.textContent='Watch on Steam ↗';
+   video.controls=true;video.playsInline=true;video.autoplay=true;
+   video.poster=document.querySelector('#projects .shot img').src;
+   status.setAttribute('role','status');status.textContent='Loading Steam trailer…';
+   screen.replaceChildren(video,status);box.showModal();
+   function failed(){
+     if(!video.isConnected)return;
+     status.textContent='The stream is unavailable here. Open the trailer on Steam below.';
+   }
+   video.oncanplay=()=>status.textContent='';
+   video.onerror=failed;
+   if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=src;return}
+   function start(){
+     if(!video.isConnected)return;
+     if(!window.Hls?.isSupported()){failed();return}
+     player=new Hls();
+     player.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)failed()});
+     player.loadSource(src);player.attachMedia(video);
+   }
+   if(window.Hls){start();return}
+   const script=document.createElement('script');
+   script.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js';
+   script.onload=start;script.onerror=failed;document.head.append(script);
+ }
+ document.querySelectorAll('.watch').forEach(btn=>{
+   const name=btn.closest('article').querySelector('h3').textContent;
+   btn.setAttribute('aria-label','Watch '+name+' trailer');
+   btn.onclick=()=>{
+     const id=btn.dataset.video, frame=document.createElement('iframe');
+     if(id==='steam'){steam();return}
+     box.querySelector('a').textContent='Watch on YouTube ↗';
+     frame.title=name+' trailer';
+     box.querySelector('strong').textContent=frame.title;
+     box.querySelector('a').href='https://www.youtube.com/watch?v='+id;
+     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+     frame.allowFullscreen=true;
+     frame.referrerPolicy='strict-origin-when-cross-origin';
+     frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+     screen.replaceChildren(frame);
+     box.showModal();
+   };
+ });
+})();
 </script>
 </body>
 </html>
