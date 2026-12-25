@@ -233,8 +233,9 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
         </details>
         <div class="cta">
           <a class="btn p" href="#projects">See my work</a>
-          <!-- Keep your resume PDF next to this file with this exact name, or paste your original data:application/pdf;base64,... into href. -->
-          <a class="btn" id="dl" href="resume-HamdoonShafieen.pdf" download="resume-HamdoonShafieen.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="label">Download resume (PDF)</span></a>
+          <!-- Keep both resume PDFs next to this file with these exact names. -->
+          <a class="btn dl" href="Hamdoon_Shafieen_Software_Engineer_Resume.pdf" download="Hamdoon_Shafieen_Software_Engineer_Resume.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="label">Software Engineer resume</span></a>
+          <a class="btn dl" href="Hamdoon_Shafieen_Game_Developer_Resume.pdf" download="Hamdoon_Shafieen_Game_Developer_Resume.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="label">Game Developer resume</span></a>
         </div>
       </div>
       <div class="panels" aria-hidden="true">
@@ -244,7 +245,8 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
   <span class="k">string</span> Role       =&gt; <span class="s">"Software Engineer"</span>;
   <span class="k">string</span> Experience =&gt; <span class="s">"<span data-yrs="n">6</span> years"</span>;
   <span class="k">string</span> Language   =&gt; <span class="s">"C#"</span>;
-  <span class="k">string</span> Realtime   =&gt; <span class="s">"Photon, Mirror"</span>;
+  <span class="k">string</span> Realtime   =&gt; <span class="s">"PUN, Fusion 2, Mirror"</span>;
+  <span class="k">string</span> Database   =&gt; <span class="s">"SQL"</span>;
   <span class="k">string</span> Backend    =&gt; <span class="s">"Firebase"</span>;
   <span class="k">string</span> Workflow   =&gt; <span class="s">"Git, AI agents"</span>;
   <span class="k">string</span> Leads      =&gt; <span class="s">"dev team @ ZJ Studios"</span>;
@@ -297,7 +299,7 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
 <section id="experience">
       <h2>git log --career</h2>
       <ol class="log">
-        <li><div class="hash"><b>HEAD</b> · June 2025 – Present</div><h3>ZJ Studios <small>Remote</small></h3>
+        <li><div class="hash"><b>HEAD</b> · June 2025 – January 2027</div><h3>ZJ Studios <small>Remote</small></h3>
           <p><b>Developer Team Lead.</b> I hire developers, assign work and coordinate releases with international clients. I’ve built single-player and multiplayer features for 10+ games.</p></li>
         <li><div class="hash"><b>a41f</b> · Jan 2025 – May 2025</div><h3>IBM Games <small>Islamabad</small></h3>
           <p>I worked on the vehicle controller and physics for an off-road driving game.</p></li>
@@ -318,9 +320,9 @@ footer{margin-top:70px;padding:26px 0;border-top:1px solid var(--line);font:400 
     <section id="skills">
       <h2>skills.json</h2>
       <div class="skills">
-        <div class="sk eng game"><span class="t"><i class="te">Software Engineer</i><i class="tg">Game Dev</i></span><h3>Development tools</h3><p>C#, Unity, Git, Roblox and Rojo</p></div>
+        <div class="sk eng game"><span class="t"><i class="te">Software Engineer</i><i class="tg">Game Dev</i></span><h3>Development tools</h3><p>C#, Unity, Roblox, Git, Rojo and SQL</p></div>
         <div class="sk eng"><span class="t"><i class="te">Software Engineer</i></span><h3>AI-assisted development</h3><p>AI agents (Codex, Claude, Antigravity), MCPs</p></div>
-        <div class="sk eng game"><span class="t"><i class="te">Software Engineer</i><i class="tg">Game Dev</i></span><h3>Multiplayer</h3><p>Photon and Mirror</p></div>
+        <div class="sk eng game"><span class="t"><i class="te">Software Engineer</i><i class="tg">Game Dev</i></span><h3>Multiplayer</h3><p>Photon PUN, Photon Fusion 2 and Mirror</p></div>
         <div class="sk eng"><span class="t"><i class="te">Software Engineer</i></span><h3>Firebase</h3><p>Firebase Database, Authentication and Analytics</p></div>
         <div class="sk eng"><span class="t"><i class="te">Software Engineer</i></span><h3>Team leadership</h3><p>Hiring, task planning and client communication</p></div>
         <div class="sk game"><span class="t"><i class="tg">Game Dev</i></span><h3>Gameplay</h3><p>Player controls, vehicle physics, single-player and multiplayer systems</p></div>
@@ -385,7 +387,7 @@ document.querySelectorAll('.log li,.stat').forEach(function(el){io.observe(el)})
   });
 })();
 // Resume button feedback
-(function(){var a=document.getElementById('dl'),l=a.querySelector('.label'),t;a.addEventListener('click',function(){l.textContent='Downloading…';clearTimeout(t);t=setTimeout(function(){l.textContent='Download resume (PDF)'},2200)})})();
+document.querySelectorAll('.dl').forEach(function(a){var l=a.querySelector('.label'),o=l.textContent,t;a.addEventListener('click',function(){l.textContent='Downloading…';clearTimeout(t);t=setTimeout(function(){l.textContent=o},2200)})});
 </script>
 <script>
 (function(){
